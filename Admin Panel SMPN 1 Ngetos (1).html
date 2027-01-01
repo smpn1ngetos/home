@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — SMPN 1 Ngetos</title>
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2C59',
+                            dark: '#0A1E3D',
+                            light: '#1B427E',
+                        },
+                        royal: '#2563EB',
+                        gold: {
+                            DEFAULT: '#F59E0B',
+                            light: '#FCD34D',
+                            dark: '#D97706',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F1F5F9; color: #1E293B; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .nav-item.active {
+            background-color: #F59E0B;
+            color: #0F2C59;
+            font-weight: 700;
+            box-shadow: 0 4px 14px -3px rgba(245, 158, 11, 0.45);
+        }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked { right: 0; border-color: #0F2C59; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #10B981; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ==================== LAYAR KUNCI PIN (LOGIN SCREEN) ==================== -->
+    <div id="pin-lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-navy-dark via-navy to-royal">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 text-center border border-white/20">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center mb-5 shadow-sm">
+                <img src="images/logo.png" onerror="this.src='https://placehold.co/120x120/0F2C59/F59E0B?text=SMPN+1'" alt="Logo SMPN 1 Ngetos" class="w-full h-full object-contain">
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-2">Akses Terbatas</span>
+            <h1 class="text-2xl font-extrabold text-navy">Panel Admin Sekolah</h1>
+            <p class="text-sm text-slate-500 mt-1 mb-6">SMP Negeri 1 Ngetos</p>
+
+            <form id="pin-login-form" class="space-y-4">
+                <div>
+                    <label for="pin-input" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Masukkan PIN Admin</label>
+                    <input id="pin-input" type="password" inputmode="numeric" placeholder="••••••" autocomplete="off"
+                           class="w-full text-center tracking-[0.5em] font-heading font-bold text-xl py-3.5 px-4 rounded-2xl border-2 border-slate-200 focus:border-navy focus:ring-4 focus:ring-navy/10 outline-none transition-all">
+                </div>
+                <p id="pin-error" class="text-xs font-semibold text-red-600 hidden">PIN yang Anda masukkan salah. Silakan coba lagi.</p>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                    <span>Buka Dashboard</span>
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-6">PIN default awal: <strong class="text-slate-600">123456</strong> (dapat diganti di menu Pengaturan Umum)</p>
+        </div>
+    </div>
+
+    <!-- ==================== LAYOUT UTAMA DASHBOARD ==================== -->
+    <div id="admin-app" class="hidden min-h-screen flex">
+
+        <!-- Sidebar Overlay (Mobile) -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-navy-dark/50 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+        <!-- SIDEBAR NAVIGASI -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-navy text-slate-200 flex flex-col shrink-0 transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+                        <img id="sidebar-logo" src="images/logo.png" onerror="this.src='https://placehold.co/80x80/0F2C59/F59E0B?text=N'" alt="Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div class="overflow-hidden">
+                        <h2 class="font-heading font-extrabold text-white text-sm leading-tight truncate">SMPN 1 Ngetos</h2>
+                        <p class="text-[11px] text-gold-light font-medium">Admin CMS v1.0</p>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 8 Menu Navigasi -->
+            <nav class="flex-1 overflow-y-auto p-3.5 space-y-1">
+                <button type="button" data-section="pengaturan" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Pengaturan Umum & Logo</span>
+                </button>
+                <button type="button" data-section="pengumuman" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                    <span>Pengumuman Real-time</span>
+                </button>
+                <button type="button" data-section="profil" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="school" class="w-4 h-4 shrink-0"></i>
+                    <span>Profil Sekolah</span>
+                </button>
+                <button type="button" data-section="berita" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="newspaper" class="w-4 h-4 shrink-0"></i>
+                    <span>Berita & Artikel</span>
+                </button>
+                <button type="button" data-section="jadwal" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+                    <span>Jadwal & Kalender</span>
+                </button>
+                <button type="button" data-section="guru" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                    <span>Data Guru & Staf</span>
+                </button>
+                <button type="button" data-section="galeri" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
+                    <span>Galeri Foto</span>
+                </button>
+                <button type="button" data-section="testimoni" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/10 transition-all text-left">
+                    <i data-lucide="message-square-quote" class="w-4 h-4 shrink-0"></i>
+                    <span>Moderasi Testimoni</span>
+                </button>
+            </nav>
+
+            <!-- Footer Sidebar: Kunci Dashboard -->
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <a href="index.html" target="_blank" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Lihat Website Publik</span>
+                </a>
+                <button id="lock-dashboard-btn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-bold transition-colors">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Kunci Dashboard</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- STICKY TOP BAR -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden p-2 rounded-xl border border-slate-200 text-navy hover:bg-slate-50">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h1 id="topbar-title" class="text-lg sm:text-xl font-extrabold text-navy leading-none">Pengaturan Umum & Logo</h1>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span id="status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersimpan
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama: Import & Download data.json -->
+                <div class="flex items-center gap-2">
+                    <input id="import-json-input" type="file" accept=".json,application/json" class="hidden">
+                    <button id="import-json-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs sm:text-sm font-bold border border-slate-200 transition-colors">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Import</span> data.json
+                    </button>
+                    <button id="download-json-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-navy text-xs sm:text-sm font-extrabold shadow-sm transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download data.json</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- AREA EDITOR -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+
+                <!-- 1. PENGATURAN UMUM & LOGO -->
+                <section id="sec-pengaturan" class="admin-section space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4 flex items-center gap-2">
+                            <i data-lucide="building-2" class="w-5 h-5 text-royal"></i> Identitas Sekolah & Kontak
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Lengkap Sekolah</label>
+                                <input id="set-fullName" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Singkat (Navbar)</label>
+                                <input id="set-name" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Tagline Hero</label>
+                                <input id="set-heroTagline" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-2 pt-4 mt-2 border-t border-slate-100">
+                                <h4 class="text-xs font-extrabold text-navy uppercase tracking-wider mb-3">Tampilan Utama (Hero Banner)</h4>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Teks Badge / Sapaan Kecil</label>
+                                        <input id="set-heroBadge" type="text" placeholder="Contoh: Selamat Datang di Portal Resmi SMP Negeri 1 Ngetos" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul Besar — Baris 1 (Putih)</label>
+                                        <input id="set-heroTitle1" type="text" placeholder="Mencetak Generasi" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul Besar — Kata Highlight (Emas)</label>
+                                        <input id="set-heroHighlight" type="text" placeholder="Cerdas, Kreatif" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul Besar — Lanjutan (Putih)</label>
+                                        <input id="set-heroTitle2" type="text" placeholder="& Berakhlak Mulia" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Gambar Utama Hero</label>
+                                        <input id="set-heroImage" type="text" placeholder="https://... atau images/hero.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Alamat Lengkap</label>
+                                <input id="set-address" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nomor Telepon</label>
+                                <input id="set-phone" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Email Sekolah</label>
+                                <input id="set-email" type="email" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Google Form Testimoni (untuk tombol "Tulis Testimoni" di website)</label>
+                                <input id="set-testimonialFormUrl" type="url" placeholder="https://forms.gle/..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Logo Path + Live Preview -->
+                        <div class="mt-6 pt-6 border-t border-slate-100 grid sm:grid-cols-12 gap-4 items-center">
+                            <div class="sm:col-span-9">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Path / URL Logo Sekolah (Favicon, Navbar & Footer)</label>
+                                <input id="set-logoPath" type="text" placeholder="images/logo.png" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                <p class="text-[11px] text-slate-400 mt-1">Gunakan <code>images/logo.png</code> jika file disimpan di folder images repositori GitHub.</p>
+                            </div>
+                            <div class="sm:col-span-3 flex flex-col items-center">
+                                <span class="text-[11px] font-bold text-slate-500 mb-1">Live Preview Logo</span>
+                                <div class="w-20 h-20 rounded-2xl border border-slate-200 bg-slate-50 p-2 flex items-center justify-center overflow-hidden">
+                                    <img id="preview-logo" src="images/logo.png" onerror="this.src='https://placehold.co/100x100/0F2C59/F59E0B?text=Logo'" alt="Preview Logo" class="w-full h-full object-contain">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistik Sekolah -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-royal"></i> Statistik Sekolah (Hero Section)
+                        </h3>
+                        <div id="stats-editor-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    </div>
+
+                    <!-- Simpan Pengaturan -->
+                    <div class="flex justify-end">
+                        <button id="save-settings-btn" type="button" class="px-6 py-3 rounded-2xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm shadow-md transition-all">
+                            Simpan Pengaturan Umum
+                        </button>
+                    </div>
+
+                    <!-- Ganti PIN Admin -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4 flex items-center gap-2">
+                            <i data-lucide="key-round" class="w-5 h-5 text-gold-dark"></i> Ganti PIN Admin
+                        </h3>
+                        <form id="change-pin-form" class="grid sm:grid-cols-3 gap-4 items-end">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">PIN Lama</label>
+                                <input id="old-pin" type="password" inputmode="numeric" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">PIN Baru</label>
+                                <input id="new-pin" type="password" inputmode="numeric" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Konfirmasi PIN Baru</label>
+                                <input id="confirm-pin" type="password" inputmode="numeric" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-3 flex justify-end">
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-navy font-heading font-bold text-sm transition-colors">
+                                    Perbarui PIN Admin
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2. PENGUMUMAN REAL-TIME (POP-UP) -->
+                <section id="sec-pengumuman" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-base font-extrabold text-navy">Pop-up Pengumuman Real-time</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Muncul otomatis saat pengunjung pertama kali membuka website.</p>
+                            </div>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <span class="text-xs font-bold text-slate-700" id="ann-toggle-text">Aktif (ON)</span>
+                                <input id="ann-enabled" type="checkbox" class="sr-only peer">
+                                <div class="w-12 h-7 bg-slate-300 peer-checked:bg-emerald-500 rounded-full relative transition-colors after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:w-5 after:h-5 after:rounded-full after:transition-all peer-checked:after:translate-x-5"></div>
+                            </label>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul Pengumuman</label>
+                                <input id="ann-title" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Label Singkat / Tanggal</label>
+                                <input id="ann-subtitle" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Isi / Catatan Penting (pisahkan per baris)</label>
+                                <textarea id="ann-notes" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Teks Tombol Aksi</label>
+                                <input id="ann-ctaText" type="text" placeholder="Saya Mengerti" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Link Tombol Aksi (opsional)</label>
+                                <input id="ann-ctaLink" type="text" placeholder="#jadwal atau https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                            </div>
+                            <div class="sm:col-span-2 grid sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-9">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Gambar Pengumuman (opsional)</label>
+                                    <input id="ann-image" type="text" placeholder="images/pengumuman.jpg atau URL gambar" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-royal outline-none">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <img id="preview-ann-image" src="https://placehold.co/300x180/0F2C59/FFFFFF?text=Preview" onerror="this.src='https://placehold.co/300x180/0F2C59/FFFFFF?text=Preview'" class="w-full h-20 object-cover rounded-xl border border-slate-200">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button id="save-ann-btn" type="button" class="px-6 py-3 rounded-2xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm shadow-md transition-all">
+                                Simpan Pengumuman
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PROFIL SEKOLAH -->
+                <section id="sec-profil" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+                        <h3 class="text-base font-extrabold text-navy border-b border-slate-100 pb-3">Sambutan Kepala Sekolah</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Kepala Sekolah</label>
+                                <input id="prof-name" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Jabatan</label>
+                                <input id="prof-role" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Isi Sambutan (pisahkan paragraf dengan Enter)</label>
+                                <textarea id="prof-message" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-extrabold text-navy border-b border-slate-100 pb-3 pt-4">Visi & Misi</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Visi Sekolah</label>
+                                <textarea id="prof-visi" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Misi Sekolah (1 baris = 1 poin)</label>
+                                <textarea id="prof-misi" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-extrabold text-navy border-b border-slate-100 pb-3 pt-4">Sejarah Singkat</h3>
+                        <textarea id="prof-sejarah" rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+
+                        <div class="flex justify-end">
+                            <button id="save-profile-btn" type="button" class="px-6 py-3 rounded-2xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm shadow-md">
+                                Simpan Profil Sekolah
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. BERITA & ARTIKEL -->
+                <section id="sec-berita" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 id="news-form-heading" class="text-base font-extrabold text-navy mb-4">Tambah Berita Baru</h3>
+                        <form id="news-form" class="grid sm:grid-cols-2 gap-4">
+                            <input id="news-edit-id" type="hidden">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul Berita</label>
+                                <input id="news-title" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Kategori</label>
+                                <select id="news-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal bg-white">
+                                    <option value="Prestasi">Prestasi</option>
+                                    <option value="Kegiatan">Kegiatan</option>
+                                    <option value="Pengumuman">Pengumuman</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Tanggal</label>
+                                <input id="news-date" type="text" placeholder="Contoh: 20 Desember 2026" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-2 grid sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-9">
+                                    <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Gambar</label>
+                                    <input id="news-image" type="text" placeholder="https://... atau images/berita1.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <img id="preview-news-image" src="https://placehold.co/300x180/0F2C59/FFFFFF?text=Gambar" onerror="this.src='https://placehold.co/300x180/0F2C59/FFFFFF?text=Gambar'" class="w-full h-16 object-cover rounded-xl border border-slate-200">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Ringkasan Singkat</label>
+                                <textarea id="news-excerpt" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Isi Lengkap Berita</label>
+                                <textarea id="news-content" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end gap-2">
+                                <button id="news-cancel-edit" type="button" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm">Simpan Berita</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="news-admin-list" class="space-y-3"></div>
+                </section>
+
+                <!-- 5. JADWAL & KALENDER -->
+                <section id="sec-jadwal" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4">Tambah / Edit Jadwal Agenda</h3>
+                        <form id="schedule-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <input id="sch-edit-idx" type="hidden">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Acara / Agenda</label>
+                                <input id="sch-title" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Tanggal (Angka, mis: 22)</label>
+                                <input id="sch-day" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Bulan (mis: DES)</label>
+                                <input id="sch-month" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Waktu</label>
+                                <input id="sch-time" type="text" placeholder="07.30 – 09.30 WIB" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Lokasi</label>
+                                <input id="sch-location" type="text" placeholder="Ruang Kelas / Aula" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Label Badge</label>
+                                <select id="sch-badge" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none bg-white">
+                                    <option value="Terdekat">Terdekat</option>
+                                    <option value="Akademik">Akademik</option>
+                                    <option value="Kesiswaan">Kesiswaan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Keterangan Tambahan</label>
+                                <input id="sch-note" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 flex justify-end gap-2">
+                                <button id="sch-cancel-edit" type="button" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm">Simpan Jadwal</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="schedule-admin-list" class="space-y-3"></div>
+                </section>
+
+                <!-- 6. DATA GURU & STAF -->
+                <section id="sec-guru" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4">Tambah / Edit Data Guru & Staf</h3>
+                        <form id="teacher-form" class="grid sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+                            <input id="tch-edit-idx" type="hidden">
+                            <div class="lg:col-span-4">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Lengkap & Gelar</label>
+                                <input id="tch-name" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="lg:col-span-4">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Jabatan / Mapel</label>
+                                <input id="tch-role" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="lg:col-span-4">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Bidang / Kategori</label>
+                                <select id="tch-group" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none bg-white">
+                                    <option value="Pimpinan">Pimpinan</option>
+                                    <option value="Guru Mapel">Guru Mapel</option>
+                                    <option value="BK">BK</option>
+                                    <option value="Tata Usaha">Tata Usaha</option>
+                                </select>
+                            </div>
+                            <div class="lg:col-span-9">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Foto Guru</label>
+                                <input id="tch-photo" type="text" placeholder="https://... atau images/guru1.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="lg:col-span-3 flex items-center gap-3">
+                                <img id="preview-tch-photo" src="https://placehold.co/100x100/0F2C59/FFFFFF?text=Foto" onerror="this.src='https://placehold.co/100x100/0F2C59/FFFFFF?text=Foto'" class="w-14 h-14 rounded-xl object-cover border border-slate-200">
+                                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="teacher-admin-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </section>
+
+                <!-- 7. GALERI FOTO -->
+                <section id="sec-galeri" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-4">Tambah Foto Kegiatan</h3>
+                        <form id="gallery-form" class="grid sm:grid-cols-12 gap-4 items-center">
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Judul / Keterangan Foto</label>
+                                <input id="gal-caption" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Kategori</label>
+                                <input id="gal-category" type="text" placeholder="Kegiatan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">URL Gambar</label>
+                                <input id="gal-image" type="text" required placeholder="https://... atau images/galeri1.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div class="sm:col-span-12 flex items-center justify-between gap-4 pt-1">
+                                <img id="preview-gal-image" src="https://placehold.co/240x140/0F2C59/FFFFFF?text=Preview" onerror="this.src='https://placehold.co/240x140/0F2C59/FFFFFF?text=Preview'" class="h-16 w-28 object-cover rounded-xl border border-slate-200">
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm">Tambah ke Galeri</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="gallery-admin-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                </section>
+
+                <!-- 8. MODERASI TESTIMONI -->
+                <section id="sec-testimoni" class="admin-section hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <h3 class="text-base font-extrabold text-navy mb-1">Input Testimoni Baru (Manual dari Google Form)</h3>
+                        <p class="text-xs text-slate-500 mb-4">Hanya testimoni dengan status <strong>Tampil</strong> yang akan muncul di slider halaman utama.</p>
+                        <form id="testimonial-form" class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Nama Pengirim</label>
+                                <input id="testi-name" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Peran</label>
+                                <select id="testi-role" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none bg-white">
+                                    <option value="Siswa">Siswa</option>
+                                    <option value="Alumni">Alumni</option>
+                                    <option value="Orang Tua / Wali Murid">Orang Tua / Wali Murid</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Isi Testimoni</label>
+                                <textarea id="testi-quote" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-royal"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end">
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm">Tambahkan Testimoni</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="testimonial-admin-list" class="space-y-3"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-navy text-white text-sm font-semibold shadow-2xl border border-white/10 transition-all">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-gold"></i>
+        <span id="toast-message">Berhasil disimpan!</span>
+    </div>
+
+    <script>
+        // Default Data SMP Negeri 1 Ngetos (siap dipakai walau belum import data.json)
+        let db = {
+            adminPin: localStorage.getItem('smpn1ngetos_admin_pin') || '123456',
+            school: {
+                name: "SMPN 1 Ngetos",
+                fullName: "SMP Negeri 1 Ngetos",
+                logoPath: "images/logo.png",
+                testimonialFormUrl: "https://forms.gle/",
+                address: "Desa Kuncir, Kecamatan Ngetos, Kabupaten Nganjuk, Jawa Timur",
+                phone: "(0358) 321-XXX",
+                email: "info@smpn1ngetos.sch.id",
+                heroBadge: "Selamat Datang di Portal Resmi SMP Negeri 1 Ngetos",
+                heroTitle1: "Mencetak Generasi",
+                heroHighlight: "Cerdas, Kreatif",
+                heroTitle2: "& Berakhlak Mulia",
+                heroTitle: "Mencetak Generasi <span class='text-gold'>Cerdas, Kreatif</span> & Berakhlak Mulia",
+                heroImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80",
+                heroTagline: "Lingkungan belajar modern yang enerjik, kolaboratif, dan inspiratif di kaki Gunung Wilis untuk menyiapkan siswa menghadapi masa depan.",
+                stats: [
+                    { label: "Siswa Aktif", value: 640, suffix: "+", icon: "users" },
+                    { label: "Guru & Staf", value: 42, suffix: "", icon: "graduation-cap" },
+                    { label: "Ekstrakurikuler", value: 14, suffix: "+", icon: "trophy" },
+                    { label: "Prestasi 2026", value: 28, suffix: "+", icon: "award" }
+                ]
+            },
+            announcement: {
+                enabled: true,
+                title: "Jadwal & Ketentuan Try Out TKA",
+                subtitle: "Selasa, 22 Desember & Rabu, 23 Desember 2026 • TP 2026/2027",
+                shortLabel: "Try Out TKA 2026/2027",
+                image: "",
+                ctaText: "Saya Mengerti",
+                ctaLink: "#jadwal",
+                schedule: [
+                    { no: 1, dayDate: "Selasa, 22 Desember 2026", subject: "Try Out TKA Bahasa Indonesia", time: "07.30 – 09.30 WIB", uniform: "Seragam Biru Putih", uniformColor: "bg-blue-100 text-blue-800 border-blue-200" },
+                    { no: 2, dayDate: "Rabu, 23 Desember 2026", subject: "Try Out TKA Matematika", time: "07.30 – 09.30 WIB", uniform: "Seragam Batik", uniformColor: "bg-amber-100 text-amber-900 border-amber-200" }
+                ],
+                notes: [
+                    { text: "Siswa wajib hadir di sekolah paling lambat pukul 07.00 WIB.", highlight: false },
+                    { text: "Memakai seragam lengkap, rapi, dan sesuai dengan ketentuan hari tersebut.", highlight: false },
+                    { text: "Wajib membawa smartphone/HP yang memiliki paket data aktif untuk pelaksanaan ujian.", highlight: true },
+                    { text: "Membawa perlengkapan alat tulis yang diperlukan (pensil, penghapus, bolpoin).", highlight: false }
+                ]
+            },
+            profile: {
+                sambutan: {
+                    name: "Drs. H. Ahmad Suryanto, M.Pd.",
+                    role: "Kepala SMP Negeri 1 Ngetos",
+                    photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
+                    message: [
+                        "Assalamu'alaikum Warahmatullahi Wabarakatuh. Salam sejahtera bagi kita semua.",
+                        "Selamat datang di website resmi SMP Negeri 1 Ngetos."
+                    ]
+                },
+                visi: "Terwujudnya Peserta Didik yang Beriman, Bertakwa, Berakhlak Mulia, Unggul dalam Prestasi, Terampil, dan Berbudaya Lingkungan.",
+                misi: [
+                    "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur.",
+                    "Melaksanakan pembelajaran aktif, kreatif, efektif, dan menyenangkan."
+                ],
+                sejarah: [
+                    "SMP Negeri 1 Ngetos berdiri sebagai salah satu sekolah menengah pertama kebanggaan masyarakat Kecamatan Ngetos, Kabupaten Nganjuk."
+                ]
+            },
+            news: [
+                { id: 1, title: "Tim Pramuka SMPN 1 Ngetos Raih Juara Umum Lomba Tingkat Kecamatan", category: "Prestasi", date: "14 Desember 2026", author: "Humas Sekolah", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80", excerpt: "Berkat kekompakan dan latihan rutin, regu penggalang berhasil membawa pulang piala bergilir.", content: "Regu Penggalang Putra dan Putri SMPN 1 Ngetos meraih Juara Umum pada ajang Lomba Tingkat se-Kecamatan Ngetos." }
+            ],
+            schedule: [
+                { day: "22", month: "DES", title: "Try Out TKA — Bahasa Indonesia", time: "07.30 – 09.30 WIB", location: "Ruang Kelas", badge: "Terdekat", note: "Seragam Biru Putih" },
+                { day: "23", month: "DES", title: "Try Out TKA — Matematika", time: "07.30 – 09.30 WIB", location: "Ruang Kelas", badge: "Terdekat", note: "Seragam Batik" }
+            ],
+            teachers: [
+                { name: "Drs. H. Ahmad Suryanto, M.Pd.", role: "Kepala Sekolah", group: "Pimpinan", photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
+                { name: "Siti Rahmawati, S.Pd.", role: "Waka Kurikulum", group: "Pimpinan", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
+            ],
+            gallery: [
+                { caption: "Suasana Belajar di SMPN 1 Ngetos", category: "Kegiatan", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" }
+            ],
+            testimonials: [
+                { name: "Nadia Putri", role: "Siswa Kelas IX", quote: "Belajar di SMPN 1 Ngetos sangat menyenangkan, guru-gurunya ramah dan mendukung bakat siswa.", approved: true }
+            ]
+        };
+
+        let hasUnsavedChanges = false;
+
+        function setUnsaved(flag) {
+            hasUnsavedChanges = flag;
+            const badge = document.getElementById('status-badge');
+            if (flag) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Ada perubahan belum diunduh';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersimpan';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+
+        function getActivePin() {
+            return localStorage.getItem('smpn1ngetos_admin_pin') || db.adminPin || '123456';
+        }
+
+        // ==================== LOGIN PIN ====================
+        document.getElementById('pin-login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const entered = document.getElementById('pin-input').value.trim();
+            if (entered === getActivePin()) {
+                document.getElementById('pin-error').classList.add('hidden');
+                document.getElementById('pin-lock-screen').classList.add('hidden');
+                document.getElementById('admin-app').classList.remove('hidden');
+                document.getElementById('pin-input').value = '';
+                populateAllForms();
+                showToast('Selamat datang di Admin Panel!');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('lock-dashboard-btn').addEventListener('click', () => {
+            document.getElementById('admin-app').classList.add('hidden');
+            document.getElementById('pin-lock-screen').classList.remove('hidden');
+        });
+
+        // ==================== SIDEBAR & NAVIGATION ====================
+        const sectionTitles = {
+            pengaturan: 'Pengaturan Umum & Logo',
+            pengumuman: 'Pengumuman Real-time (Pop-up)',
+            profil: 'Profil Sekolah',
+            berita: 'Berita & Artikel',
+            jadwal: 'Jadwal & Kalender',
+            guru: 'Data Guru & Staf',
+            galeri: 'Galeri Foto',
+            testimoni: 'Moderasi Testimoni'
+        };
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sec = btn.dataset.section;
+                document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById('sec-' + sec).classList.remove('hidden');
+                document.getElementById('topbar-title').textContent = sectionTitles[sec];
+                closeSidebar();
+            });
+        });
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+        }
+        document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.remove('hidden');
+        });
+        document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+        document.getElementById('sidebar-overlay').addEventListener('click', closeSidebar);
+
+        // ==================== IMPORT / DOWNLOAD JSON ====================
+        document.getElementById('import-json-btn').addEventListener('click', () => {
+            document.getElementById('import-json-input').click();
+        });
+        document.getElementById('import-json-input').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    db = { ...db, ...parsed };
+                    if (db.adminPin) localStorage.setItem('smpn1ngetos_admin_pin', db.adminPin);
+                    populateAllForms();
+                    setUnsaved(false);
+                    showToast('data.json berhasil diimpor!');
+                } catch (err) {
+                    showToast('File JSON tidak valid!');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        document.getElementById('download-json-btn').addEventListener('click', () => {
+            db.adminPin = getActivePin();
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            setUnsaved(false);
+            showToast('data.json berhasil diunduh!');
+        });
+
+        // ==================== LIVE IMAGE PREVIEWS ====================
+        function bindPreview(inputId, imgId) {
+            document.getElementById(inputId).addEventListener('input', e => {
+                if (e.target.value.trim()) document.getElementById(imgId).src = e.target.value.trim();
+            });
+        }
+        bindPreview('set-logoPath', 'preview-logo');
+        bindPreview('ann-image', 'preview-ann-image');
+        bindPreview('news-image', 'preview-news-image');
+        bindPreview('tch-photo', 'preview-tch-photo');
+        bindPreview('gal-image', 'preview-gal-image');
+
+        // ==================== POPULATE ALL FORMS ====================
+        function populateAllForms() {
+            // Pengaturan Umum
+            document.getElementById('set-fullName').value = db.school.fullName || '';
+            document.getElementById('set-name').value = db.school.name || '';
+            document.getElementById('set-heroTagline').value = db.school.heroTagline || '';
+            document.getElementById('set-heroBadge').value = db.school.heroBadge || 'Selamat Datang di Portal Resmi SMP Negeri 1 Ngetos';
+            document.getElementById('set-heroTitle1').value = db.school.heroTitle1 || 'Mencetak Generasi';
+            document.getElementById('set-heroHighlight').value = db.school.heroHighlight || 'Cerdas, Kreatif';
+            document.getElementById('set-heroTitle2').value = db.school.heroTitle2 || '& Berakhlak Mulia';
+            document.getElementById('set-heroImage').value = db.school.heroImage || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80';
+            document.getElementById('set-address').value = db.school.address || '';
+            document.getElementById('set-phone').value = db.school.phone || '';
+            document.getElementById('set-email').value = db.school.email || '';
+            document.getElementById('set-testimonialFormUrl').value = db.school.testimonialFormUrl || '';
+            document.getElementById('set-logoPath').value = db.school.logoPath || 'images/logo.png';
+            document.getElementById('preview-logo').src = db.school.logoPath || 'images/logo.png';
+            document.getElementById('sidebar-logo').src = db.school.logoPath || 'images/logo.png';
+
+            document.getElementById('stats-editor-grid').innerHTML = (db.school.stats || []).map((s, i) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-500">Statistik #${i + 1}</label>
+                    <input type="text" data-stat-label="${i}" value="${s.label}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold">
+                    <input type="number" data-stat-val="${i}" value="${s.value}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-sm font-bold text-navy">
+                </div>
+            `).join('');
+
+            // Pengumuman
+            const ann = db.announcement;
+            document.getElementById('ann-enabled').checked = !!ann.enabled;
+            document.getElementById('ann-toggle-text').textContent = ann.enabled ? 'Aktif (ON)' : 'Mati (OFF)';
+            document.getElementById('ann-title').value = ann.title || '';
+            document.getElementById('ann-subtitle').value = ann.subtitle || '';
+            document.getElementById('ann-notes').value = (ann.notes || []).map(n => n.text).join('\n');
+            document.getElementById('ann-ctaText').value = ann.ctaText || 'Saya Mengerti';
+            document.getElementById('ann-ctaLink').value = ann.ctaLink || '';
+            document.getElementById('ann-image').value = ann.image || '';
+            if (ann.image) document.getElementById('preview-ann-image').src = ann.image;
+
+            // Profil
+            document.getElementById('prof-name').value = db.profile.sambutan.name || '';
+            document.getElementById('prof-role').value = db.profile.sambutan.role || '';
+            document.getElementById('prof-message').value = (db.profile.sambutan.message || []).join('\n');
+            document.getElementById('prof-visi').value = db.profile.visi || '';
+            document.getElementById('prof-misi').value = (db.profile.misi || []).join('\n');
+            document.getElementById('prof-sejarah').value = (db.profile.sejarah || []).join('\n');
+
+            renderNewsAdmin();
+            renderScheduleAdmin();
+            renderTeachersAdmin();
+            renderGalleryAdmin();
+            renderTestimonialsAdmin();
+            lucide.createIcons();
+        }
+
+        // Save Settings
+        document.getElementById('save-settings-btn').addEventListener('click', () => {
+            db.school.fullName = document.getElementById('set-fullName').value.trim();
+            db.school.name = document.getElementById('set-name').value.trim();
+            db.school.heroTagline = document.getElementById('set-heroTagline').value.trim();
+            db.school.heroBadge = document.getElementById('set-heroBadge').value.trim();
+            db.school.heroTitle1 = document.getElementById('set-heroTitle1').value.trim();
+            db.school.heroHighlight = document.getElementById('set-heroHighlight').value.trim();
+            db.school.heroTitle2 = document.getElementById('set-heroTitle2').value.trim();
+            db.school.heroTitle = `${db.school.heroTitle1} <span class='text-gold'>${db.school.heroHighlight}</span> ${db.school.heroTitle2}`.trim();
+            db.school.heroImage = document.getElementById('set-heroImage').value.trim();
+            db.school.address = document.getElementById('set-address').value.trim();
+            db.school.phone = document.getElementById('set-phone').value.trim();
+            db.school.email = document.getElementById('set-email').value.trim();
+            db.school.testimonialFormUrl = document.getElementById('set-testimonialFormUrl').value.trim();
+            db.school.logoPath = document.getElementById('set-logoPath').value.trim() || 'images/logo.png';
+            document.getElementById('sidebar-logo').src = db.school.logoPath;
+            document.querySelectorAll('[data-stat-label]').forEach(el => {
+                db.school.stats[el.dataset.statLabel].label = el.value.trim();
+            });
+            document.querySelectorAll('[data-stat-val]').forEach(el => {
+                db.school.stats[el.dataset.statVal].value = parseInt(el.value, 10) || 0;
+            });
+            setUnsaved(true);
+            showToast('Pengaturan umum berhasil disimpan!');
+        });
+
+        // Change PIN
+        document.getElementById('change-pin-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const oldP = document.getElementById('old-pin').value.trim();
+            const newP = document.getElementById('new-pin').value.trim();
+            const confP = document.getElementById('confirm-pin').value.trim();
+            if (oldP !== getActivePin()) return showToast('PIN lama tidak cocok!');
+            if (newP.length < 4) return showToast('PIN baru minimal 4 karakter!');
+            if (newP !== confP) return showToast('Konfirmasi PIN baru tidak sama!');
+            localStorage.setItem('smpn1ngetos_admin_pin', newP);
+            db.adminPin = newP;
+            e.target.reset();
+            setUnsaved(true);
+            showToast('PIN Admin berhasil diperbarui!');
+        });
+
+        // Announcement
+        document.getElementById('ann-enabled').addEventListener('change', e => {
+            document.getElementById('ann-toggle-text').textContent = e.target.checked ? 'Aktif (ON)' : 'Mati (OFF)';
+        });
+        document.getElementById('save-ann-btn').addEventListener('click', () => {
+            db.announcement.enabled = document.getElementById('ann-enabled').checked;
+            db.announcement.title = document.getElementById('ann-title').value.trim();
+            db.announcement.subtitle = document.getElementById('ann-subtitle').value.trim();
+            db.announcement.ctaText = document.getElementById('ann-ctaText').value.trim();
+            db.announcement.ctaLink = document.getElementById('ann-ctaLink').value.trim();
+            db.announcement.image = document.getElementById('ann-image').value.trim();
+            db.announcement.notes = document.getElementById('ann-notes').value.split('\n').filter(Boolean).map(t => ({ text: t.trim(), highlight: false }));
+            setUnsaved(true);
+            showToast('Pengumuman real-time disimpan!');
+        });
+
+        // Profile
+        document.getElementById('save-profile-btn').addEventListener('click', () => {
+            db.profile.sambutan.name = document.getElementById('prof-name').value.trim();
+            db.profile.sambutan.role = document.getElementById('prof-role').value.trim();
+            db.profile.sambutan.message = document.getElementById('prof-message').value.split('\n').filter(Boolean);
+            db.profile.visi = document.getElementById('prof-visi').value.trim();
+            db.profile.misi = document.getElementById('prof-misi').value.split('\n').filter(Boolean);
+            db.profile.sejarah = document.getElementById('prof-sejarah').value.split('\n').filter(Boolean);
+            setUnsaved(true);
+            showToast('Profil sekolah disimpan!');
+        });
+
+        // News CRUD
+        function renderNewsAdmin() {
+            document.getElementById('news-admin-list').innerHTML = db.news.map(n => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <img src="${n.image}" onerror="this.src='https://placehold.co/120x80/0F2C59/FFFFFF?text=Foto'" class="w-20 h-14 rounded-xl object-cover shrink-0">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-royal/10 text-royal">${n.category}</span>
+                            <h4 class="font-heading font-bold text-navy text-sm mt-0.5">${n.title}</h4>
+                            <p class="text-xs text-slate-400">${n.date}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editNews(${n.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold">Edit</button>
+                        <button onclick="deleteNews(${n.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('news-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const editId = document.getElementById('news-edit-id').value;
+            const item = {
+                id: editId ? parseInt(editId, 10) : Date.now(),
+                title: document.getElementById('news-title').value.trim(),
+                category: document.getElementById('news-category').value,
+                date: document.getElementById('news-date').value.trim(),
+                author: 'Admin Sekolah',
+                image: document.getElementById('news-image').value.trim() || 'https://placehold.co/600x400/0F2C59/FFFFFF?text=Berita',
+                excerpt: document.getElementById('news-excerpt').value.trim(),
+                content: document.getElementById('news-content').value.trim()
+            };
+            if (editId) {
+                const idx = db.news.findIndex(n => n.id === item.id);
+                if (idx > -1) db.news[idx] = item;
+            } else {
+                db.news.unshift(item);
+            }
+            e.target.reset();
+            document.getElementById('news-edit-id').value = '';
+            document.getElementById('news-cancel-edit').classList.add('hidden');
+            document.getElementById('news-form-heading').textContent = 'Tambah Berita Baru';
+            renderNewsAdmin();
+            setUnsaved(true);
+            showToast('Berita berhasil disimpan!');
+        });
+        window.editNews = id => {
+            const n = db.news.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('news-edit-id').value = n.id;
+            document.getElementById('news-title').value = n.title;
+            document.getElementById('news-category').value = n.category;
+            document.getElementById('news-date').value = n.date;
+            document.getElementById('news-image').value = n.image;
+            document.getElementById('preview-news-image').src = n.image;
+            document.getElementById('news-excerpt').value = n.excerpt;
+            document.getElementById('news-content').value = n.content;
+            document.getElementById('news-cancel-edit').classList.remove('hidden');
+            document.getElementById('news-form-heading').textContent = 'Edit Berita';
+        };
+        window.deleteNews = id => {
+            db.news = db.news.filter(x => x.id !== id);
+            renderNewsAdmin();
+            setUnsaved(true);
+            showToast('Berita dihapus!');
+        };
+        document.getElementById('news-cancel-edit').addEventListener('click', () => {
+            document.getElementById('news-form').reset();
+            document.getElementById('news-edit-id').value = '';
+            document.getElementById('news-cancel-edit').classList.add('hidden');
+            document.getElementById('news-form-heading').textContent = 'Tambah Berita Baru';
+        });
+
+        // Schedule CRUD
+        function renderScheduleAdmin() {
+            document.getElementById('schedule-admin-list').innerHTML = db.schedule.map((s, i) => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-navy text-white flex flex-col items-center justify-center shrink-0">
+                            <span class="font-extrabold text-sm leading-none">${s.day}</span>
+                            <span class="text-[10px] text-gold font-bold">${s.month}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-navy text-sm">${s.title}</h4>
+                            <p class="text-xs text-slate-500">${s.time} • ${s.location} • ${s.badge}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="deleteSchedule(${i})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('schedule-form').addEventListener('submit', e => {
+            e.preventDefault();
+            db.schedule.unshift({
+                day: document.getElementById('sch-day').value.trim(),
+                month: document.getElementById('sch-month').value.trim().toUpperCase(),
+                title: document.getElementById('sch-title').value.trim(),
+                time: document.getElementById('sch-time').value.trim(),
+                location: document.getElementById('sch-location').value.trim(),
+                badge: document.getElementById('sch-badge').value,
+                note: document.getElementById('sch-note').value.trim()
+            });
+            e.target.reset();
+            renderScheduleAdmin();
+            setUnsaved(true);
+            showToast('Jadwal berhasil ditambahkan!');
+        });
+        window.deleteSchedule = i => {
+            db.schedule.splice(i, 1);
+            renderScheduleAdmin();
+            setUnsaved(true);
+            showToast('Jadwal dihapus!');
+        };
+
+        // Teachers CRUD
+        function renderTeachersAdmin() {
+            document.getElementById('teacher-admin-list').innerHTML = db.teachers.map((t, i) => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <img src="${t.photo}" onerror="this.src='https://placehold.co/80x80/0F2C59/FFFFFF?text=Guru'" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold text-navy text-xs truncate">${t.name}</h4>
+                            <p class="text-[11px] text-slate-500 truncate">${t.role}</p>
+                            <span class="text-[10px] font-bold text-royal">${t.group}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteTeacher(${i})" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        document.getElementById('teacher-form').addEventListener('submit', e => {
+            e.preventDefault();
+            db.teachers.push({
+                name: document.getElementById('tch-name').value.trim(),
+                role: document.getElementById('tch-role').value.trim(),
+                group: document.getElementById('tch-group').value,
+                photo: document.getElementById('tch-photo').value.trim() || 'https://placehold.co/300x300/0F2C59/FFFFFF?text=Guru'
+            });
+            e.target.reset();
+            renderTeachersAdmin();
+            setUnsaved(true);
+            showToast('Data guru ditambahkan!');
+        });
+        window.deleteTeacher = i => {
+            db.teachers.splice(i, 1);
+            renderTeachersAdmin();
+            setUnsaved(true);
+            showToast('Data guru dihapus!');
+        };
+
+        // Gallery CRUD
+        function renderGalleryAdmin() {
+            document.getElementById('gallery-admin-list').innerHTML = db.gallery.map((g, i) => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                    <img src="${g.image}" onerror="this.src='https://placehold.co/300x200/0F2C59/FFFFFF?text=Galeri'" class="w-full h-32 object-cover">
+                    <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                        <p class="text-xs font-bold text-navy line-clamp-2">${g.caption}</p>
+                        <button onclick="deleteGallery(${i})" class="w-full py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('gallery-form').addEventListener('submit', e => {
+            e.preventDefault();
+            db.gallery.unshift({
+                caption: document.getElementById('gal-caption').value.trim(),
+                category: document.getElementById('gal-category').value.trim() || 'Kegiatan',
+                image: document.getElementById('gal-image').value.trim()
+            });
+            e.target.reset();
+            renderGalleryAdmin();
+            setUnsaved(true);
+            showToast('Foto ditambahkan ke galeri!');
+        });
+        window.deleteGallery = i => {
+            db.gallery.splice(i, 1);
+            renderGalleryAdmin();
+            setUnsaved(true);
+            showToast('Foto dihapus dari galeri!');
+        };
+
+        // Testimonials Moderation CRUD
+        function renderTestimonialsAdmin() {
+            document.getElementById('testimonial-admin-list').innerHTML = db.testimonials.map((t, i) => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-navy text-sm">${t.name}</h4>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${t.role}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 italic">"${t.quote}"</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <span class="text-xs font-bold ${t.approved ? 'text-emerald-600' : 'text-slate-400'}">${t.approved ? 'Tampil' : 'Sembunyi'}</span>
+                            <input type="checkbox" ${t.approved ? 'checked' : ''} onchange="toggleTestimonial(${i})" class="sr-only peer">
+                            <div class="w-10 h-6 bg-slate-300 peer-checked:bg-emerald-500 rounded-full relative transition-colors after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:w-4 after:h-4 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+                        </label>
+                        <button onclick="deleteTestimonial(${i})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('testimonial-form').addEventListener('submit', e => {
+            e.preventDefault();
+            db.testimonials.unshift({
+                name: document.getElementById('testi-name').value.trim(),
+                role: document.getElementById('testi-role').value,
+                quote: document.getElementById('testi-quote').value.trim(),
+                approved: true
+            });
+            e.target.reset();
+            renderTestimonialsAdmin();
+            setUnsaved(true);
+            showToast('Testimoni ditambahkan!');
+        });
+        window.toggleTestimonial = i => {
+            db.testimonials[i].approved = !db.testimonials[i].approved;
+            renderTestimonialsAdmin();
+            setUnsaved(true);
+            showToast('Status testimoni diperbarui!');
+        };
+        window.deleteTestimonial = i => {
+            db.testimonials.splice(i, 1);
+            renderTestimonialsAdmin();
+            setUnsaved(true);
+            showToast('Testimoni dihapus!');
+        };
+
+        // Init Lucide on Lock Screen
+        window.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    </script>
+</body>
+</html>
