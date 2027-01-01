@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMPN 1 Ngetos — Unggul, Berkarakter & Berprestasi</title>
+    <!-- Favicon Dinamis (diperbarui otomatis oleh JS) -->
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2C59',
+                            dark: '#0A1E3D',
+                            light: '#1B427E',
+                        },
+                        royal: '#2563EB',
+                        gold: {
+                            DEFAULT: '#F59E0B',
+                            light: '#FCD34D',
+                            dark: '#D97706',
+                        },
+                        canvas: '#F8FAFC',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(15, 44, 89, 0.12)',
+                        'glow': '0 10px 25px -5px rgba(37, 99, 235, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(15, 44, 89, 0.08);
+        }
+        /* Decorative Grid Background */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Custom Animations */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Tab Active Indicator */
+        .tab-btn.active {
+            background-color: #0F2C59;
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(15, 44, 89, 0.45);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-navy">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div id="nav-logo-container" class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-200 flex items-center justify-center p-1 overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                        <!-- Logo rendered via JS -->
+                    </div>
+                    <div>
+                        <span id="nav-school-name" class="block font-heading font-extrabold text-lg sm:text-xl text-navy leading-none tracking-wide">SMPN 1 Ngetos</span>
+                        <span class="block text-[11px] font-medium text-slate-500 mt-1 tracking-wide">Kabupaten Nganjuk, Jawa Timur</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#profil" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-colors">Profil</a>
+                    <a href="#berita" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-colors">Berita</a>
+                    <a href="#jadwal" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-colors">Jadwal</a>
+                    <a href="#guru" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-colors">Guru</a>
+                    <a href="#galeri" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-colors">Galeri</a>
+                </nav>
+
+                <!-- Action Button & Mobile Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <button id="open-announcement-btn" type="button" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-navy font-heading font-bold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-navy opacity-60"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-navy"></span>
+                        </span>
+                        <span>Pengumuman</span>
+                    </button>
+
+                    <!-- Hamburger Menu (Mobile) -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white text-navy hover:bg-slate-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-lg">
+            <div class="px-4 py-4 space-y-1.5">
+                <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-navy">Profil Sekolah</a>
+                <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-navy">Berita & Artikel</a>
+                <a href="#jadwal" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-navy">Jadwal & Kalender</a>
+                <a href="#guru" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-navy">Data Guru & Staf</a>
+                <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-navy">Galeri Kegiatan</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="beranda" class="pt-20">
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-royal text-white hero-pattern">
+            <!-- Ambient Glowing Orbs -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Hero Copy -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold-light text-xs sm:text-sm font-semibold mb-6">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span id="hero-badge">Selamat Datang di Portal Resmi SMP Negeri 1 Ngetos</span>
+                        </div>
+                        <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-5">
+                            Mencetak Generasi <span class="text-gold">Cerdas, Kreatif</span> & Berakhlak Mulia
+                        </h1>
+                        <p id="hero-tagline" class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                            Lingkungan belajar modern yang enerjik, kolaboratif, dan inspiratif di kaki Gunung Wilis untuk menyiapkan siswa menghadapi masa depan.
+                        </p>
+
+                        <!-- Quick Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                            <a href="#berita" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gold hover:bg-gold-dark text-navy font-heading font-extrabold text-sm sm:text-base shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                                <i data-lucide="newspaper" class="w-5 h-5"></i>
+                                <span>Jelajahi Berita</span>
+                            </a>
+                            <a href="#jadwal" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md text-white font-heading font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5">
+                                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                                <span>Lihat Jadwal</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right: Feature Visual & Quick Highlight -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-3 shadow-2xl">
+                                <img id="hero-image"
+                                     src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.src='https://placehold.co/800x600/0F2C59/F59E0B?text=SMPN+1+Ngetos'"
+                                     alt="Suasana belajar di SMPN 1 Ngetos"
+                                     class="w-full h-64 sm:h-72 object-cover rounded-2xl">
+                                <div class="mt-3 p-4 rounded-2xl bg-navy-dark/80 border border-white/10 flex items-center justify-between gap-4">
+                                    <div>
+                                        <p class="text-xs font-semibold text-gold uppercase tracking-wider">Agenda Terdekat</p>
+                                        <p id="hero-next-agenda" class="text-sm sm:text-base font-bold text-white mt-0.5">Try Out TKA 2026/2027</p>
+                                    </div>
+                                    <button type="button" onclick="openAnnouncementModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-royal hover:bg-blue-500 text-white text-xs font-bold transition-colors">
+                                        Detail
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Count-Up Statistics Bar -->
+                <div id="stats-grid" class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Subtle Bottom Wave -->
+            <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none">
+                <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-6 sm:h-10 text-canvas">
+                    <path d="M0 48L60 40C120 32 240 16 360 12C480 8 600 16 720 24C840 32 960 40 1080 38C1200 36 1320 24 1380 18L1440 12V48H0Z" fill="currentColor"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ==================== PROFIL SEKOLAH (TAB INTERAKTIF) ==================== -->
+        <section id="profil" class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-royal/10 text-royal text-xs font-bold uppercase tracking-wider mb-3">Mengenal Lebih Dekat</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">Profil SMPN 1 Ngetos</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Dedikasi kami dalam menghadirkan pendidikan bermutu, berbudaya lingkungan, dan berprestasi.</p>
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
+                    <button type="button" data-tab="sambutan" class="tab-btn active inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-heading font-bold text-sm transition-all">
+                        <i data-lucide="user-round-check" class="w-4 h-4"></i>
+                        <span>Sambutan Kepala Sekolah</span>
+                    </button>
+                    <button type="button" data-tab="visimisi" class="tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-heading font-bold text-sm transition-all hover:border-navy/30">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>Visi & Misi</span>
+                    </button>
+                    <button type="button" data-tab="sejarah" class="tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-heading font-bold text-sm transition-all hover:border-navy/30">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Sejarah Singkat</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div id="profile-tab-content" class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-100">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BERITA, ARTIKEL & INFORMASI ==================== -->
+        <section id="berita" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Kabar Terbaru</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">Berita & Informasi Sekolah</h2>
+                        <p class="text-slate-600 mt-2 text-sm sm:text-base">Ikuti perkembangan kegiatan siswa, prestasi membanggakan, dan informasi penting lainnya.</p>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full lg:w-80">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input id="news-search" type="text" placeholder="Cari berita atau pengumuman..."
+                               class="w-full pl-11 pr-4 py-3 rounded-2xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal transition-all">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="news-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- News Cards Grid -->
+                <div id="news-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== JADWAL & KALENDER ==================== -->
+        <section id="jadwal" class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-4 lg:sticky lg:top-28">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-royal/10 text-royal text-xs font-bold uppercase tracking-wider mb-3">Kalender Akademik</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">Jadwal & Agenda Sekolah</h2>
+                        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                            Catat tanggal-tanggal penting ujian, kegiatan kesiswaan, dan agenda akademik semester ini agar tidak terlewat.
+                        </p>
+                        <div class="mt-6 p-5 rounded-3xl bg-gradient-to-br from-navy to-royal text-white shadow-soft">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2.5 rounded-xl bg-white/15">
+                                    <i data-lucide="bell-ring" class="w-5 h-5 text-gold-light"></i>
+                                </div>
+                                <span class="font-heading font-bold text-sm">Info Ujian Terdekat</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                                Pastikan siswa memeriksa jadwal & ketentuan Try Out TKA 2026/2027 beserta perlengkapan yang wajib dibawa.
+                            </p>
+                            <button type="button" onclick="openAnnouncementModal()" class="w-full py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-navy font-heading font-bold text-sm transition-colors">
+                                Buka Pengumuman TKA
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8">
+                        <div id="schedule-list" class="space-y-4">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DATA GURU & STAF ==================== -->
+        <section id="guru" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider mb-3">Pendidik Hebat</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">Data Guru & Staf</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Tenaga pendidik dan kependidikan profesional yang siap membimbing siswa SMPN 1 Ngetos.</p>
+                </div>
+
+                <!-- Teacher Filter Pills -->
+                <div id="teacher-filters" class="flex flex-wrap justify-center gap-2 mb-8">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Teachers Grid -->
+                <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GALERI KEGIATAN ==================== -->
+        <section id="galeri" class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Momen Berharga</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">Galeri Kegiatan</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Klik foto untuk melihat ukuran penuh beserta keterangan kegiatan.</p>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONI SLIDER ==================== -->
+        <section class="py-16 sm:py-20 bg-gradient-to-br from-navy-dark via-navy to-royal text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-gold-light text-xs font-bold uppercase tracking-wider mb-3">Kata Mereka</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Testimoni Siswa, Alumni & Orang Tua</h2>
+                    <div class="mt-5">
+                        <a id="testimonial-form-btn" href="https://forms.gle/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gold hover:bg-gold-dark text-navy font-heading font-bold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                            <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                            <span>Tulis Testimoni</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Testimonial Slider Card -->
+                <div class="relative rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6 sm:p-10 shadow-2xl">
+                    <div id="testimonial-content" class="flex flex-col items-center text-center min-h-[210px] justify-center transition-opacity duration-200">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="mt-8 flex items-center justify-center gap-4">
+                        <button id="prev-testimonial" type="button" aria-label="Testimoni Sebelumnya" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/25 text-white transition-colors">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <div id="testimonial-dots" class="flex items-center gap-2"></div>
+                        <button id="next-testimonial" type="button" aria-label="Testimoni Selanjutnya" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/25 text-white transition-colors">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER (BERSIH TANPA LINK ADMIN) ==================== -->
+    <footer class="bg-navy-dark text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div id="footer-logo-container" class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                            <!-- Logo rendered via JS -->
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl text-white leading-none">SMP Negeri 1 Ngetos</h3>
+                            <p class="text-xs text-gold-light font-medium mt-1">Kabupaten Nganjuk, Jawa Timur</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Mewujudkan peserta didik yang unggul dalam prestasi, beriman, bertakwa, berkarakter Profil Pelajar Pancasila, serta peduli lingkungan.
+                    </p>
+                </div>
+
+                <!-- Navigation Quick Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#profil" class="hover:text-gold transition-colors">Profil Sekolah</a></li>
+                        <li><a href="#berita" class="hover:text-gold transition-colors">Berita & Informasi</a></li>
+                        <li><a href="#jadwal" class="hover:text-gold transition-colors">Jadwal & Kalender</a></li>
+                        <li><a href="#guru" class="hover:text-gold transition-colors">Data Guru & Staf</a></li>
+                        <li><a href="#galeri" class="hover:text-gold transition-colors">Galeri Kegiatan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Address -->
+                <div class="md:col-span-4">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Alamat & Kontak</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                            <span id="footer-address">Desa Kuncir, Kecamatan Ngetos, Kabupaten Nganjuk, Jawa Timur</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span id="footer-phone">(0358) 321-XXX</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span id="footer-email">info@smpn1ngetos.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; <span id="current-year">2026</span> SMPN 1 Ngetos. Hak Cipta Dilindungi.</p>
+                <p>Portal Resmi Informasi & Kegiatan Sekolah</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: PENGUMUMAN REAL-TIME ==================== -->
+    <div id="announcement-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-sm">
+        <div class="animate-modal relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-navy to-royal text-white px-6 py-5 flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-navy text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                        <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+                        Pengumuman Penting
+                    </span>
+                    <h3 id="ann-title" class="text-lg sm:text-2xl font-extrabold leading-snug">Jadwal & Ketentuan Try Out TKA</h3>
+                    <p id="ann-subtitle" class="text-xs sm:text-sm text-blue-100 mt-1">SMP Negeri 1 Ngetos • Tahun Pelajaran 2026/2027</p>
+                </div>
+                <button id="close-announcement-btn" type="button" aria-label="Tutup Pengumuman" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <!-- Schedule Table -->
+                <div class="rounded-2xl border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[520px]">
+                        <thead>
+                            <tr class="bg-navy text-white text-xs font-bold uppercase tracking-wider">
+                                <th class="py-3 px-3.5 text-center w-12">No.</th>
+                                <th class="py-3 px-3.5">Hari / Tanggal</th>
+                                <th class="py-3 px-3.5">Mata Pelajaran</th>
+                                <th class="py-3 px-3.5">Waktu</th>
+                                <th class="py-3 px-3.5">Seragam</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ann-table-body" class="divide-y divide-slate-200 text-sm text-slate-700">
+                            <!-- Rendered dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Important Notes Box -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+                    <h4 class="font-heading font-extrabold text-navy text-sm mb-3 flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-gold-dark"></i>
+                        Catatan Penting:
+                    </h4>
+                    <ul id="ann-notes-list" class="space-y-2.5 text-sm text-slate-700">
+                        <!-- Rendered dynamically via JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+                <button id="dismiss-announcement-btn" type="button" class="px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-heading font-bold text-sm transition-colors">
+                    Saya Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: BACA BERITA PENUH ==================== -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-sm">
+        <div class="animate-modal relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="relative h-56 sm:h-64 shrink-0 bg-slate-200">
+                <img id="news-modal-img" src="" alt="" class="w-full h-full object-cover">
+                <button id="close-news-modal" type="button" aria-label="Tutup Artikel" class="absolute top-4 right-4 p-2.5 rounded-xl bg-navy-dark/60 hover:bg-navy-dark text-white backdrop-blur-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="news-modal-category" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full bg-gold text-navy text-xs font-extrabold uppercase tracking-wider shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500 mb-3">
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> <span id="news-modal-date"></span></span>
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5"></i> <span id="news-modal-author"></span></span>
+                </div>
+                <h3 id="news-modal-title" class="text-xl sm:text-2xl font-extrabold text-navy leading-snug mb-4"></h3>
+                <div id="news-modal-body" class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: LIGHTBOX GALERI ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <button id="close-lightbox" type="button" aria-label="Tutup Foto" class="absolute top-5 right-5 p-3 rounded-2xl bg-white/10 hover:bg-white/25 text-white transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="animate-modal max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="mt-4 text-white text-center font-medium text-sm sm:text-base max-w-2xl"></p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT & DATA TERPUSAT ==================== -->
+    <script>
+        // Fallback SVG Emblem SMPN 1 Ngetos (digunakan jika images/logo.png belum tersedia)
+        const FALLBACK_LOGO_SVG = `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SMPN 1 Ngetos">
+                <path d="M50 6 L86 20 L80 68 C75 82 50 94 50 94 C50 94 25 82 20 68 L14 20 Z" fill="#0F2C59" stroke="#F59E0B" stroke-width="5"/>
+                <polygon points="50,20 55,34 70,34 58,43 62,57 50,48 38,57 42,43 30,34 45,34" fill="#F59E0B"/>
+                <rect x="28" y="62" width="44" height="16" rx="5" fill="#FFFFFF"/>
+                <text x="50" y="74" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#0F2C59" text-anchor="middle">NGETOS</text>
+            </svg>
+        `;
+
+        // Data Default Bawaan (digunakan saat dibuka lokal tanpa server / fallback dari data.json)
+        const DEFAULT_SCHOOL_DATA = {
+            school: {
+                name: "SMPN 1 Ngetos",
+                fullName: "SMP Negeri 1 Ngetos",
+                logoPath: "images/logo.png",
+                testimonialFormUrl: "https://forms.gle/",
+                address: "Desa Kuncir, Kecamatan Ngetos, Kabupaten Nganjuk, Jawa Timur",
+                phone: "(0358) 321-XXX",
+                email: "info@smpn1ngetos.sch.id",
+                heroBadge: "Selamat Datang di Portal Resmi SMP Negeri 1 Ngetos",
+                heroTitle: "Mencetak Generasi <span class='text-gold'>Cerdas, Kreatif</span> & Berakhlak Mulia",
+                heroTagline: "Lingkungan belajar modern yang enerjik, kolaboratif, dan inspiratif di kaki Gunung Wilis untuk menyiapkan siswa menghadapi masa depan.",
+                heroImage: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80",
+                stats: [
+                    { label: "Siswa Aktif", value: 640, suffix: "+", icon: "users" },
+                    { label: "Guru & Staf", value: 42, suffix: "", icon: "graduation-cap" },
+                    { label: "Ekstrakurikuler", value: 14, suffix: "+", icon: "trophy" },
+                    { label: "Prestasi 2026", value: 28, suffix: "+", icon: "award" }
+                ]
+            },
+            announcement: {
+                enabled: true,
+                title: "Jadwal & Ketentuan Try Out TKA",
+                subtitle: "Tes Kemampuan Akademik • SMP Negeri 1 Ngetos • Tahun Pelajaran 2026/2027",
+                shortLabel: "Try Out TKA 2026/2027",
+                schedule: [
+                    {
+                        no: 1,
+                        dayDate: "Selasa, 22 Desember 2026",
+                        subject: "Try Out TKA Bahasa Indonesia",
+                        time: "07.30 – 09.30 WIB",
+                        uniform: "Seragam Biru Putih",
+                        uniformColor: "bg-blue-100 text-blue-800 border-blue-200"
+                    },
+                    {
+                        no: 2,
+                        dayDate: "Rabu, 23 Desember 2026",
+                        subject: "Try Out TKA Matematika",
+                        time: "07.30 – 09.30 WIB",
+                        uniform: "Seragam Batik",
+                        uniformColor: "bg-amber-100 text-amber-900 border-amber-200"
+                    }
+                ],
+                notes: [
+                    { text: "Siswa wajib hadir di sekolah paling lambat pukul 07.00 WIB.", highlight: false },
+                    { text: "Memakai seragam lengkap, rapi, dan sesuai dengan ketentuan hari tersebut.", highlight: false },
+                    { text: "Wajib membawa smartphone/HP yang memiliki paket data aktif untuk pelaksanaan ujian.", highlight: true },
+                    { text: "Membawa perlengkapan alat tulis yang diperlukan (pensil, penghapus, bolpoin).", highlight: false }
+                ]
+            },
+            profile: {
+                sambutan: {
+                    name: "Drs. H. Ahmad Suryanto, M.Pd.",
+                    role: "Kepala SMP Negeri 1 Ngetos",
+                    photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
+                    message: [
+                        "Assalamu'alaikum Warahmatullahi Wabarakatuh. Salam sejahtera bagi kita semua.",
+                        "Selamat datang di website resmi SMP Negeri 1 Ngetos. Portal ini hadir sebagai jembatan informasi yang transparan, cepat, dan interaktif bagi siswa, orang tua, alumni, serta masyarakat luas.",
+                        "Kami berkomitmen menciptakan ruang belajar yang menyenangkan, adaptif terhadap teknologi, dan menanamkan karakter luhur agar setiap peserta didik mampu berkembang sesuai bakat dan potensinya."
+                    ]
+                },
+                visi: "Terwujudnya Peserta Didik yang Beriman, Bertakwa, Berakhlak Mulia, Unggul dalam Prestasi, Terampil, dan Berbudaya Lingkungan.",
+                misi: [
+                    "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur dalam kehidupan sehari-hari.",
+                    "Melaksanakan pembelajaran aktif, kreatif, efektif, dan menyenangkan berbasis literasi dan teknologi digital.",
+                    "Mengembangkan minat, bakat, serta prestasi siswa di bidang akademik maupun non-akademik.",
+                    "Mewujudkan lingkungan sekolah yang bersih, hijau, sehat, aman, dan ramah anak."
+                ],
+                sejarah: [
+                    "SMP Negeri 1 Ngetos berdiri sebagai salah satu sekolah menengah pertama kebanggaan masyarakat Kecamatan Ngetos, Kabupaten Nganjuk. Berada di kawasan yang asri di Desa Kuncir, sekolah ini menjadi pusat pengembangan potensi generasi muda sejak puluhan tahun silam.",
+                    "Melalui semangat kebersamaan antara guru, tenaga kependidikan, komite sekolah, dan orang tua, SMPN 1 Ngetos terus berinovasi dalam fasilitas pembelajaran, ekstrakurikuler, serta transformasi digital guna menjawab tantangan zaman."
+                ]
+            },
+            news: [
+                {
+                    id: 1,
+                    title: "Tim Pramuka SMPN 1 Ngetos Raih Juara Umum Lomba Tingkat Kecamatan",
+                    category: "Prestasi",
+                    date: "14 Desember 2026",
+                    author: "Humas Sekolah",
+                    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Berkat kekompakan dan latihan rutin, regu penggalang SMPN 1 Ngetos berhasil membawa pulang piala bergilir tahun ini.",
+                    content: "Regu Penggalang Putra dan Putri SMPN 1 Ngetos kembali menorehkan prestasi gemilang dengan meraih gelar Juara Umum pada ajang Lomba Tingkat (LT) yang diikuti oleh seluruh SMP/MTs se-Kecamatan Ngetos. Persiapan matang selama satu bulan penuh membuahkan hasil maksimal pada kategori pionering, sandi, dan PBB."
+                },
+                {
+                    id: 2,
+                    title: "Sosialisasi & Persiapan Teknis Try Out TKA Tahun Pelajaran 2026/2027",
+                    category: "Pengumuman",
+                    date: "18 Desember 2026",
+                    author: "Tim Kurikulum",
+                    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Seluruh siswa kelas IX diimbau memastikan kesiapan perangkat smartphone, kuota internet aktif, serta alat tulis sebelum hari pelaksanaan.",
+                    content: "Menjelang pelaksanaan Try Out Tes Kemampuan Akademik (TKA) pada tanggal 22 dan 23 Desember 2026, panitia sekolah mengadakan sosialisasi tata tertib di lapangan utama. Siswa diingatkan hadir pukul 07.00 WIB, mengenakan seragam sesuai jadwal, dan menjaga ketertiban selama ujian berbasis digital berlangsung."
+                },
+                {
+                    id: 3,
+                    title: "Pekan Kreativitas & Market Day Siswa Berlangsung Meriah",
+                    category: "Kegiatan",
+                    date: "10 Desember 2026",
+                    author: "OSIS SMPN 1 Ngetos",
+                    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Ratusan siswa antusias menampilkan karya seni, kuliner tradisional Nganjuk, serta produk daur ulang kreatif.",
+                    content: "Sebagai bagian dari penguatan jiwa kewirausahaan dan kreativitas, SMPN 1 Ngetos sukses menggelar Pekan Kreativitas & Market Day. Setiap kelas mendirikan stan dengan dekorasi unik dan menjajakan aneka makanan sehat serta kerajinan tangan ramah lingkungan."
+                },
+                {
+                    id: 4,
+                    title: "Siswa Kelas VIII Juara 1 Olimpiade Matematika Tingkat Kabupaten",
+                    category: "Prestasi",
+                    date: "02 Desember 2026",
+                    author: "Humas Sekolah",
+                    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+                    excerpt: "Keberhasilan ini menjadi bukti kualitas pembinaan ekstrakurikuler Matematika di SMPN 1 Ngetos.",
+                    content: "Kabar membanggakan datang dari bidang sains. Salah satu siswa kelas VIII berhasil meraih medali emas dan Juara 1 dalam kompetisi Olimpiade Matematika tingkat Kabupaten Nganjuk yang berlangsung sangat kompetitif."
+                }
+            ],
+            schedule: [
+                {
+                    day: "22",
+                    month: "DES",
+                    title: "Try Out TKA — Bahasa Indonesia",
+                    time: "07.30 – 09.30 WIB",
+                    location: "Ruang Kelas Masing-masing",
+                    badge: "Terdekat",
+                    note: "Seragam Biru Putih • Wajib bawa HP & kuota aktif"
+                },
+                {
+                    day: "23",
+                    month: "DES",
+                    title: "Try Out TKA — Matematika",
+                    time: "07.30 – 09.30 WIB",
+                    location: "Ruang Kelas Masing-masing",
+                    badge: "Terdekat",
+                    note: "Seragam Batik • Wajib bawa HP & alat tulis"
+                },
+                {
+                    day: "04",
+                    month: "JAN",
+                    title: "Upacara Awal Semester Genap 2026/2027",
+                    time: "07.00 – 08.00 WIB",
+                    location: "Lapangan Utama SMPN 1 Ngetos",
+                    badge: "Akademik",
+                    note: "Seluruh siswa, guru, dan staf wajib hadir"
+                },
+                {
+                    day: "15",
+                    month: "JAN",
+                    title: "Latihan Dasar Kepemimpinan Siswa (LDKS)",
+                    time: "08.00 – 15.00 WIB",
+                    location: "Aula Sekolah",
+                    badge: "Kesiswaan",
+                    note: "Khusus pengurus OSIS & MPK terpilih"
+                }
+            ],
+            teachers: [
+                { name: "Drs. H. Ahmad Suryanto, M.Pd.", role: "Kepala Sekolah", group: "Pimpinan", photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
+                { name: "Siti Rahmawati, S.Pd.", role: "Waka Kurikulum / Matematika", group: "Pimpinan", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" },
+                { name: "Budi Santoso, S.Pd.", role: "Guru Bahasa Indonesia", group: "Guru Mapel", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+                { name: "Dewi Lestari, S.Pd.", role: "Guru IPA Terpadu", group: "Guru Mapel", photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
+                { name: "Eko Prasetyo, S.Kom.", role: "Guru Informatika", group: "Guru Mapel", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
+                { name: "Rina Kusuma, S.Psi.", role: "Guru Bimbingan Konseling", group: "BK", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" },
+                { name: "Hendra Wijaya, S.Pd.", role: "Guru Penjasorkes", group: "Guru Mapel", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+                { name: "Nurul Hidayah, S.AP.", role: "Koordinator Tata Usaha", group: "Tata Usaha", photo: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" }
+            ],
+            gallery: [
+                { image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80", caption: "Suasana Kegiatan Belajar Mengajar di SMPN 1 Ngetos" },
+                { image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80", caption: "Kegiatan Ekstrakurikuler Pramuka & Kepemimpinan" },
+                { image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80", caption: "Pembelajaran Aktif & Diskusi Kelas Interaktif" },
+                { image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80", caption: "Pekan Kreativitas & Market Day Siswa" },
+                { image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80", caption: "Persiapan Try Out TKA Tahun Pelajaran 2026/2027" },
+                { image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80", caption: "Kolaborasi Siswa dalam Proyek Literasi Sekolah" }
+            ],
+            testimonials: [
+                {
+                    quote: "Belajar di SMPN 1 Ngetos sangat menyenangkan. Guru-gurunya ramah dan selalu mendukung bakat kami lewat berbagai ekskul seperti Pramuka dan Olahraga.",
+                    name: "Nadia Putri",
+                    role: "Siswa Kelas IX",
+                    approved: true
+                },
+                {
+                    quote: "Sebagai orang tua, saya sangat mengapresiasi komunikasi sekolah yang cepat dan terbuka. Anak saya jadi lebih disiplin, percaya diri, dan semangat berangkat sekolah.",
+                    name: "Bapak Wahyu Hidayat",
+                    role: "Wali Murid",
+                    approved: true
+                },
+                {
+                    quote: "Bekal karakter dan ilmu dari SMPN 1 Ngetos sangat membantu saya saat melanjutkan pendidikan ke jenjang SMA unggulan. Terima kasih Bapak dan Ibu Guru!",
+                    name: "Dimas Pratama",
+                    role: "Alumni SMPN 1 Ngetos",
+                    approved: true
+                }
+            ]
+        };
+
+        let schoolData = DEFAULT_SCHOOL_DATA;
+        let currentNewsCategory = "Semua";
+        let currentTeacherGroup = "Semua";
+        let testimonialIndex = 0;
+        let testimonialTimer = null;
+
+        // Helper: render logo with automatic SVG fallback
+        function renderLogoInto(containerId, logoPath) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const img = document.createElement('img');
+            img.src = logoPath;
+            img.alt = 'Logo SMPN 1 Ngetos';
+            img.className = 'w-full h-full object-contain';
+            img.onerror = function() {
+                container.innerHTML = FALLBACK_LOGO_SVG;
+            };
+            container.innerHTML = '';
+            container.appendChild(img);
+        }
+
+        // Load data.json if hosted on a server / GitHub Pages, fallback to DEFAULT_SCHOOL_DATA
+        async function loadData() {
+            try {
+                const res = await fetch('data.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    schoolData = { ...DEFAULT_SCHOOL_DATA, ...json };
+                }
+            } catch (err) {
+                // Dibuka secara lokal tanpa server, otomatis memakai fallback DEFAULT_SCHOOL_DATA
+                schoolData = DEFAULT_SCHOOL_DATA;
+            }
+            initWebsite();
+        }
+
+        function initWebsite() {
+            // Update Favicon, Navbar & Footer Logos
+            document.getElementById('dynamic-favicon').href = schoolData.school.logoPath;
+            renderLogoInto('nav-logo-container', schoolData.school.logoPath);
+            renderLogoInto('footer-logo-container', schoolData.school.logoPath);
+
+            // Hero & Footer Texts
+            document.getElementById('nav-school-name').textContent = schoolData.school.name;
+            document.getElementById('hero-badge').textContent = schoolData.school.heroBadge;
+            document.getElementById('hero-title').innerHTML = schoolData.school.heroTitle;
+            document.getElementById('hero-tagline').textContent = schoolData.school.heroTagline;
+            document.getElementById('hero-image').src = schoolData.school.heroImage;
+            document.getElementById('hero-next-agenda').textContent = schoolData.announcement.shortLabel || schoolData.announcement.title;
+            document.getElementById('footer-address').textContent = schoolData.school.address;
+            document.getElementById('footer-phone').textContent = schoolData.school.phone;
+            document.getElementById('footer-email').textContent = schoolData.school.email;
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            const formBtn = document.getElementById('testimonial-form-btn');
+            if (formBtn && schoolData.school.testimonialFormUrl) {
+                formBtn.href = schoolData.school.testimonialFormUrl;
+            }
+
+            // Render seluruh section & interaksi
+            renderStats();
+            renderProfileTab('sambutan');
+            renderNewsFilters();
+            renderNews();
+            renderSchedule();
+            renderTeacherFilters();
+            renderTeachers();
+            renderGallery();
+            renderTestimonial(0);
+            startTestimonialAutoSlide();
+            populateAnnouncementModal();
+            lucide.createIcons();
+
+            // Tampilkan Pop-up Pengumuman otomatis saat pertama kali dibuka dalam sesi ini
+            if (schoolData.announcement && schoolData.announcement.enabled && !sessionStorage.getItem('ann_dismissed')) {
+                setTimeout(() => {
+                    openAnnouncementModal();
+                }, 600);
+            }
+        }
+
+        // ==================== STATS COUNT-UP ====================
+        function renderStats() {
+            const container = document.getElementById('stats-grid');
+            container.innerHTML = schoolData.school.stats.map((s, idx) => `
+                <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 sm:p-5 flex items-center gap-3.5 hover:bg-white/15 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center shrink-0">
+                        <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-heading font-extrabold text-2xl sm:text-3xl text-white leading-none">
+                            <span class="count-up" data-target="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-blue-100 font-medium mt-1">${s.label}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Animate Count-Up
+            const counters = document.querySelectorAll('.count-up');
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target, 10);
+                const suffix = counter.dataset.suffix || '';
+                const duration = 1200;
+                const startTime = performance.now();
+
+                function update(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const value = Math.floor(eased * target);
+                    counter.textContent = value + suffix;
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // ==================== PROFIL TABS ====================
+        function renderProfileTab(tabKey) {
+            const container = document.getElementById('profile-tab-content');
+            const p = schoolData.profile;
+
+            if (tabKey === 'sambutan') {
+                container.innerHTML = `
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex flex-col items-center text-center">
+                            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl overflow-hidden shadow-lg border-4 border-white ring-4 ring-gold/30">
+                                <img src="${p.sambutan.photo}" onerror="this.src='https://placehold.co/400x400/0F2C59/FFFFFF?text=Kepala+Sekolah'" alt="${p.sambutan.name}" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-heading font-extrabold text-lg text-navy mt-4">${p.sambutan.name}</h3>
+                            <p class="text-xs font-semibold text-royal uppercase tracking-wider mt-0.5">${p.sambutan.role}</p>
+                        </div>
+                        <div class="md:col-span-8 space-y-4">
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-navy">Sambutan Kepala Sekolah</h3>
+                            ${p.sambutan.message.map(m => `<p class="text-slate-600 text-sm sm:text-base leading-relaxed">${m}</p>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tabKey === 'visimisi') {
+                container.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="rounded-2xl bg-gradient-to-br from-navy to-royal text-white p-6 sm:p-8 flex flex-col justify-center">
+                            <span class="inline-flex items-center gap-2 text-gold-light text-xs font-extrabold uppercase tracking-wider mb-3">
+                                <i data-lucide="compass" class="w-4 h-4"></i> Visi Sekolah
+                            </span>
+                            <p class="font-heading font-bold text-lg sm:text-2xl leading-relaxed">"${p.visi}"</p>
+                        </div>
+                        <div class="p-2 sm:p-4">
+                            <h3 class="font-heading font-extrabold text-xl text-navy mb-4 flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-dark"></i> Misi Sekolah
+                            </h3>
+                            <ul class="space-y-3.5">
+                                ${p.misi.map((item, i) => `
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-7 h-7 rounded-lg bg-royal/10 text-royal font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                                        <span class="text-slate-600 text-sm sm:text-base leading-relaxed">${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (tabKey === 'sejarah') {
+                container.innerHTML = `
+                    <div class="max-w-3xl mx-auto text-center space-y-4">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/15 text-gold-dark flex items-center justify-center mb-2">
+                            <i data-lucide="landmark" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-navy">Sejarah Singkat SMPN 1 Ngetos</h3>
+                        ${p.sejarah.map(s => `<p class="text-slate-600 text-sm sm:text-base leading-relaxed">${s}</p>`).join('')}
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProfileTab(btn.dataset.tab);
+            });
+        });
+
+        // ==================== BERITA & PENCARIAN ====================
+        function renderNewsFilters() {
+            const categories = ['Semua', 'Prestasi', 'Kegiatan', 'Pengumuman'];
+            const container = document.getElementById('news-filters');
+            container.innerHTML = categories.map(cat => `
+                <button type="button" data-cat="${cat}" class="news-cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all ${cat === currentNewsCategory ? 'bg-navy text-white shadow-sm' : 'bg-canvas text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.news-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentNewsCategory = btn.dataset.cat;
+                    renderNewsFilters();
+                    renderNews();
+                });
+            });
+        }
+
+        function renderNews() {
+            const query = (document.getElementById('news-search').value || '').toLowerCase();
+            const filtered = schoolData.news.filter(n => {
+                const matchCat = currentNewsCategory === 'Semua' || n.category === currentNewsCategory;
+                const matchText = n.title.toLowerCase().includes(query) || n.excerpt.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            const container = document.getElementById('news-grid');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-canvas rounded-3xl border border-dashed border-slate-300">
+                        <p class="text-slate-500 font-medium">Tidak ada berita atau informasi yang cocok dengan pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <article onclick="openNewsModal(${item.id})" class="group cursor-pointer rounded-3xl bg-canvas border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-200">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/600x400/0F2C59/FFFFFF?text=SMPN+1+Ngetos'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-navy text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 font-medium mb-2.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-royal"></i>
+                            <span>${item.date}</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-base sm:text-lg text-navy leading-snug group-hover:text-royal transition-colors line-clamp-2">
+                            ${item.title}
+                        </h3>
+                        <p class="text-slate-600 text-sm mt-2 line-clamp-2 flex-1">${item.excerpt}</p>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center text-royal font-heading font-bold text-xs gap-1">
+                            <span>Baca Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        document.getElementById('news-search').addEventListener('input', renderNews);
+
+        function openNewsModal(id) {
+            const item = schoolData.news.find(n => n.id === id);
+            if (!item) return;
+            document.getElementById('news-modal-img').src = item.image;
+            document.getElementById('news-modal-category').textContent = item.category;
+            document.getElementById('news-modal-date').textContent = item.date;
+            document.getElementById('news-modal-author').textContent = item.author;
+            document.getElementById('news-modal-title').textContent = item.title;
+            document.getElementById('news-modal-body').innerHTML = `<p>${item.content}</p>`;
+            const modal = document.getElementById('news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('close-news-modal').addEventListener('click', () => {
+            const modal = document.getElementById('news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // ==================== JADWAL & KALENDER ====================
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list');
+            container.innerHTML = schoolData.schedule.map(ev => {
+                const isHighlight = ev.badge.toLowerCase() === 'terdekat';
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-3xl bg-white border ${isHighlight ? 'border-gold ring-2 ring-gold/20 shadow-soft' : 'border-slate-200/80 shadow-sm'} hover:-translate-y-0.5 transition-all">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl ${isHighlight ? 'bg-navy text-white' : 'bg-canvas text-navy border border-slate-200'} flex flex-col items-center justify-center shrink-0">
+                            <span class="font-heading font-extrabold text-xl sm:text-2xl leading-none">${ev.day}</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider mt-1 ${isHighlight ? 'text-gold' : 'text-slate-500'}">${ev.month}</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${isHighlight ? 'bg-gold text-navy' : 'bg-royal/10 text-royal'}">${ev.badge}</span>
+                                <span class="text-xs font-semibold text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${ev.time}</span>
+                            </div>
+                            <h3 class="font-heading font-extrabold text-base sm:text-lg text-navy">${ev.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> ${ev.location} • ${ev.note}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // ==================== DATA GURU & STAF ====================
+        function renderTeacherFilters() {
+            const groups = ['Semua', 'Pimpinan', 'Guru Mapel', 'BK', 'Tata Usaha'];
+            const container = document.getElementById('teacher-filters');
+            container.innerHTML = groups.map(g => `
+                <button type="button" data-group="${g}" class="teacher-filter-btn px-4 py-2 rounded-xl text-sm font-bold transition-all ${g === currentTeacherGroup ? 'bg-navy text-white shadow-sm' : 'bg-canvas text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                    ${g}
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.teacher-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTeacherGroup = btn.dataset.group;
+                    renderTeacherFilters();
+                    renderTeachers();
+                });
+            });
+        }
+
+        function renderTeachers() {
+            const list = schoolData.teachers.filter(t => currentTeacherGroup === 'Semua' || t.group === currentTeacherGroup);
+            const container = document.getElementById('teachers-grid');
+            container.innerHTML = list.map(t => `
+                <div class="group rounded-3xl bg-canvas border border-slate-200/80 p-5 text-center hover:bg-white hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-24 h-24 mx-auto rounded-2xl overflow-hidden bg-slate-200 shadow-sm ring-2 ring-white group-hover:ring-gold/50 transition-all">
+                        <img src="${t.photo}" onerror="this.src='https://placehold.co/300x300/0F2C59/FFFFFF?text=Guru'" alt="${t.name}" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-heading font-extrabold text-sm sm:text-base text-navy mt-4 leading-snug">${t.name}</h3>
+                    <p class="text-xs text-slate-600 mt-1">${t.role}</p>
+                    <span class="inline-block mt-3 px-3 py-1 rounded-full bg-royal/10 text-royal text-[11px] font-bold">${t.group}</span>
+                </div>
+            `).join('');
+        }
+
+        // ==================== GALERI LIGHTBOX ====================
+        function renderGallery() {
+            const container = document.getElementById('gallery-grid');
+            container.innerHTML = schoolData.gallery.map((g, i) => `
+                <button type="button" onclick="openLightbox(${i})" class="group relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] bg-slate-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-royal">
+                    <img src="${g.image}" onerror="this.src='https://placehold.co/600x450/0F2C59/FFFFFF?text=Galeri'" alt="${g.caption}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 sm:p-4 text-left">
+                        <span class="text-white text-xs sm:text-sm font-semibold line-clamp-2">${g.caption}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openLightbox(index) {
+            const g = schoolData.gallery[index];
+            if (!g) return;
+            document.getElementById('lightbox-img').src = g.image;
+            document.getElementById('lightbox-caption').textContent = g.caption;
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('close-lightbox').addEventListener('click', () => {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // ==================== TESTIMONI SLIDER ====================
+        function getApprovedTestimonials() {
+            return (schoolData.testimonials || []).filter(t => t.approved !== false);
+        }
+
+        function renderTestimonial(idx) {
+            const items = getApprovedTestimonials();
+            const container = document.getElementById('testimonial-content');
+            const dots = document.getElementById('testimonial-dots');
+            if (items.length === 0) {
+                container.innerHTML = `<p class="text-slate-200 text-sm">Belum ada testimoni yang ditampilkan. Jadilah yang pertama menulis testimoni!</p>`;
+                dots.innerHTML = '';
+                return;
+            }
+            testimonialIndex = (idx + items.length) % items.length;
+            const t = items[testimonialIndex];
+            container.style.opacity = '0';
+            setTimeout(() => {
+                container.innerHTML = `
+                    <i data-lucide="quote" class="w-10 h-10 text-gold mb-4 opacity-90"></i>
+                    <p class="text-base sm:text-xl font-medium leading-relaxed text-slate-100 max-w-3xl">"${t.quote}"</p>
+                    <div class="mt-6">
+                        <p class="font-heading font-extrabold text-white text-base sm:text-lg">${t.name}</p>
+                        <p class="text-xs sm:text-sm text-gold-light font-semibold">${t.role}</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                container.style.opacity = '1';
+            }, 150);
+
+            dots.innerHTML = items.map((_, i) => `
+                <button type="button" aria-label="Slide ${i+1}" onclick="renderTestimonial(${i})" class="h-2.5 rounded-full transition-all ${i === testimonialIndex ? 'w-7 bg-gold' : 'w-2.5 bg-white/30 hover:bg-white/60'}"></button>
+            `).join('');
+        }
+
+        function startTestimonialAutoSlide() {
+            if (testimonialTimer) clearInterval(testimonialTimer);
+            testimonialTimer = setInterval(() => {
+                renderTestimonial(testimonialIndex + 1);
+            }, 5500);
+        }
+
+        document.getElementById('prev-testimonial').addEventListener('click', () => {
+            renderTestimonial(testimonialIndex - 1);
+            startTestimonialAutoSlide();
+        });
+        document.getElementById('next-testimonial').addEventListener('click', () => {
+            renderTestimonial(testimonialIndex + 1);
+            startTestimonialAutoSlide();
+        });
+
+        // ==================== MODAL PENGUMUMAN REAL-TIME ====================
+        function populateAnnouncementModal() {
+            const ann = schoolData.announcement;
+            document.getElementById('ann-title').textContent = ann.title;
+            document.getElementById('ann-subtitle').textContent = ann.subtitle;
+
+            document.getElementById('ann-table-body').innerHTML = ann.schedule.map(row => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3.5 px-3.5 text-center font-bold text-navy">${row.no}.</td>
+                    <td class="py-3.5 px-3.5 font-semibold text-navy">${row.dayDate}</td>
+                    <td class="py-3.5 px-3.5 font-medium">${row.subject}</td>
+                    <td class="py-3.5 px-3.5 whitespace-nowrap">${row.time}</td>
+                    <td class="py-3.5 px-3.5">
+                        <span class="inline-block px-3 py-1 rounded-xl border text-xs font-bold whitespace-nowrap ${row.uniformColor || 'bg-slate-100 text-slate-700'}">
+                            ${row.uniform}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('ann-notes-list').innerHTML = ann.notes.map(n => `
+                <li class="flex items-start gap-2.5 ${n.highlight ? 'bg-amber-100/80 border border-amber-300/70 p-2.5 rounded-xl font-semibold text-navy' : ''}">
+                    <span class="w-1.5 h-1.5 rounded-full bg-navy mt-2 shrink-0"></span>
+                    <span>${n.text}</span>
+                </li>
+            `).join('');
+        }
+
+        function openAnnouncementModal() {
+            const modal = document.getElementById('announcement-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAnnouncementModal() {
+            const modal = document.getElementById('announcement-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            sessionStorage.setItem('ann_dismissed', 'true');
+        }
+
+        document.getElementById('open-announcement-btn').addEventListener('click', openAnnouncementModal);
+        document.getElementById('close-announcement-btn').addEventListener('click', closeAnnouncementModal);
+        document.getElementById('dismiss-announcement-btn').addEventListener('click', closeAnnouncementModal);
+
+        // Close modals on backdrop click or Escape key
+        ['announcement-modal', 'news-modal', 'lightbox-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', e => {
+                if (e.target.id === id) {
+                    e.currentTarget.classList.add('hidden');
+                    e.currentTarget.classList.remove('flex');
+                }
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                ['announcement-modal', 'news-modal', 'lightbox-modal'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                });
+            }
+        });
+
+        // Mobile Hamburger Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
