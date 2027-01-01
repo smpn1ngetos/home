@@ -1,0 +1,164 @@
+{
+  "adminPin": "202711",
+  "school": {
+    "name": "SMPN 1 Ngetos",
+    "fullName": "SMP Negeri 1 Ngetos",
+    "logoPath": "images/logo.png",
+    "testimonialFormUrl": "https://forms.gle/",
+    "address": "Desa Kuncir, Kecamatan Ngetos, Kabupaten Nganjuk, Jawa Timur",
+    "phone": "(0358) 321-XXX",
+    "email": "info@smpn1ngetos.sch.id",
+    "heroTagline": "Lingkungan belajar modern yang enerjik, kolaboratif, dan inspiratif di kaki Gunung Wilis untuk menyiapkan siswa menghadapi masa depan.",
+    "stats": [
+      {
+        "label": "Siswa Aktif",
+        "value": 640,
+        "suffix": "+",
+        "icon": "users"
+      },
+      {
+        "label": "Guru & Staf",
+        "value": 42,
+        "suffix": "",
+        "icon": "graduation-cap"
+      },
+      {
+        "label": "Ekstrakurikuler",
+        "value": 14,
+        "suffix": "+",
+        "icon": "trophy"
+      },
+      {
+        "label": "Prestasi 2026",
+        "value": 28,
+        "suffix": "+",
+        "icon": "award"
+      }
+    ]
+  },
+  "announcement": {
+    "enabled": true,
+    "title": "Jadwal & Ketentuan Try Out TKA",
+    "subtitle": "Selasa, 22 Desember & Rabu, 23 Desember 2026 • TP 2026/2027",
+    "shortLabel": "Try Out TKA 2026/2027",
+    "image": "",
+    "ctaText": "Saya Mengerti",
+    "ctaLink": "#jadwal",
+    "schedule": [
+      {
+        "no": 1,
+        "dayDate": "Selasa, 22 Desember 2026",
+        "subject": "Try Out TKA Bahasa Indonesia",
+        "time": "07.30 – 09.30 WIB",
+        "uniform": "Seragam Biru Putih",
+        "uniformColor": "bg-blue-100 text-blue-800 border-blue-200"
+      },
+      {
+        "no": 2,
+        "dayDate": "Rabu, 23 Desember 2026",
+        "subject": "Try Out TKA Matematika",
+        "time": "07.30 – 09.30 WIB",
+        "uniform": "Seragam Batik",
+        "uniformColor": "bg-amber-100 text-amber-900 border-amber-200"
+      }
+    ],
+    "notes": [
+      {
+        "text": "Siswa wajib hadir di sekolah paling lambat pukul 07.00 WIB.",
+        "highlight": false
+      },
+      {
+        "text": "Memakai seragam lengkap, rapi, dan sesuai dengan ketentuan hari tersebut.",
+        "highlight": false
+      },
+      {
+        "text": "Wajib membawa smartphone/HP yang memiliki paket data aktif untuk pelaksanaan ujian.",
+        "highlight": true
+      },
+      {
+        "text": "Membawa perlengkapan alat tulis yang diperlukan (pensil, penghapus, bolpoin).",
+        "highlight": false
+      }
+    ]
+  },
+  "profile": {
+    "sambutan": {
+      "name": "Nurgati Guna Juwita, S.Pd.",
+      "role": "Kepala SMP Negeri 1 Ngetos",
+      "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
+      "message": [
+        "Assalamu'alaikum Warahmatullahi Wabarakatuh. Salam sejahtera bagi kita semua.",
+        "Selamat datang di website resmi SMP Negeri 1 Ngetos."
+      ]
+    },
+    "visi": "Terwujudnya Peserta Didik yang Beriman, Bertakwa, Berakhlak Mulia, Unggul dalam Prestasi, Terampil, dan Berbudaya Lingkungan.",
+    "misi": [
+      "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur.",
+      "Melaksanakan pembelajaran aktif, kreatif, efektif, dan menyenangkan."
+    ],
+    "sejarah": [
+      "SMP Negeri 1 Ngetos berdiri sebagai salah satu sekolah menengah pertama kebanggaan masyarakat Kecamatan Ngetos, Kabupaten Nganjuk."
+    ]
+  },
+  "news": [
+    {
+      "id": 1,
+      "title": "Tim Pramuka SMPN 1 Ngetos Raih Juara Umum Lomba Tingkat Kecamatan",
+      "category": "Prestasi",
+      "date": "14 Desember 2026",
+      "author": "Humas Sekolah",
+      "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80",
+      "excerpt": "Berkat kekompakan dan latihan rutin, regu penggalang berhasil membawa pulang piala bergilir.",
+      "content": "Regu Penggalang Putra dan Putri SMPN 1 Ngetos meraih Juara Umum pada ajang Lomba Tingkat se-Kecamatan Ngetos."
+    }
+  ],
+  "schedule": [
+    {
+      "day": "22",
+      "month": "DES",
+      "title": "Try Out TKA — Bahasa Indonesia",
+      "time": "07.30 – 09.30 WIB",
+      "location": "Ruang Kelas",
+      "badge": "Terdekat",
+      "note": "Seragam Biru Putih"
+    },
+    {
+      "day": "23",
+      "month": "DES",
+      "title": "Try Out TKA — Matematika",
+      "time": "07.30 – 09.30 WIB",
+      "location": "Ruang Kelas",
+      "badge": "Terdekat",
+      "note": "Seragam Batik"
+    }
+  ],
+  "teachers": [
+    {
+      "name": "Drs. H. Ahmad Suryanto, M.Pd.",
+      "role": "Kepala Sekolah",
+      "group": "Pimpinan",
+      "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "name": "Siti Rahmawati, S.Pd.",
+      "role": "Waka Kurikulum",
+      "group": "Pimpinan",
+      "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+    }
+  ],
+  "gallery": [
+    {
+      "caption": "Suasana Belajar di SMPN 1 Ngetos",
+      "category": "Kegiatan",
+      "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Nadia Putri",
+      "role": "Siswa Kelas IX",
+      "quote": "Belajar di SMPN 1 Ngetos sangat menyenangkan, guru-gurunya ramah dan mendukung bakat siswa.",
+      "approved": true
+    }
+  ]
+}
